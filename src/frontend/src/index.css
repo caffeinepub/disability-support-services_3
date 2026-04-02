@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/assets/fonts/DMSerifDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("https://fonts.gstatic.com/s/plusjakartasans/v8/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50i-MxPqiheadipjDp2VwLBKuXBM.woff2")
+    format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    --background: 0.975 0.008 80;
+    --foreground: 0.16 0.018 210;
+
+    --card: 1 0 0;
+    --card-foreground: 0.16 0.018 210;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.16 0.018 210;
+
+    /* Deep teal primary */
+    --primary: 0.38 0.1 195;
+    --primary-foreground: 0.98 0.005 80;
+
+    --secondary: 0.93 0.015 195;
+    --secondary-foreground: 0.28 0.08 195;
+
+    --muted: 0.94 0.01 80;
+    --muted-foreground: 0.45 0.02 210;
+
+    /* Warm amber accent */
+    --accent: 0.78 0.14 65;
+    --accent-foreground: 0.12 0.02 50;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 195;
+    --input: 0.88 0.015 195;
+    --ring: 0.38 0.1 195;
+
+    --chart-1: 0.38 0.1 195;
+    --chart-2: 0.78 0.14 65;
+    --chart-3: 0.52 0.12 170;
+    --chart-4: 0.62 0.1 220;
+    --chart-5: 0.7 0.12 40;
+
+    --sidebar: 0.22 0.06 195;
+    --sidebar-foreground: 0.94 0.01 80;
+    --sidebar-primary: 0.78 0.14 65;
+    --sidebar-primary-foreground: 0.12 0.02 50;
+    --sidebar-accent: 0.3 0.08 195;
+    --sidebar-accent-foreground: 0.94 0.01 80;
+    --sidebar-border: 0.3 0.06 195;
+    --sidebar-ring: 0.78 0.14 65;
+  }
+
+  .dark {
+    --background: 0.14 0.03 210;
+    --foreground: 0.96 0.01 80;
+    --card: 0.19 0.04 210;
+    --card-foreground: 0.96 0.01 80;
+    --popover: 0.22 0.04 210;
+    --popover-foreground: 0.96 0.01 80;
+    --primary: 0.58 0.1 195;
+    --primary-foreground: 0.14 0.03 210;
+    --secondary: 0.26 0.05 210;
+    --secondary-foreground: 0.88 0.015 195;
+    --muted: 0.24 0.04 210;
+    --muted-foreground: 0.65 0.03 200;
+    --accent: 0.75 0.14 65;
+    --accent-foreground: 0.12 0.02 50;
+    --destructive: 0.65 0.2 27;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.28 0.05 210;
+    --input: 0.28 0.05 210;
+    --ring: 0.58 0.1 195;
+    --sidebar: 0.12 0.03 210;
+    --sidebar-foreground: 0.88 0.01 80;
+    --sidebar-primary: 0.75 0.14 65;
+    --sidebar-primary-foreground: 0.12 0.02 50;
+    --sidebar-accent: 0.22 0.05 210;
+    --sidebar-accent-foreground: 0.88 0.01 80;
+    --sidebar-border: 0.25 0.04 210;
+    --sidebar-ring: 0.75 0.14 65;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "DM Serif Display", Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .section-heading {
+    @apply font-serif text-3xl md:text-4xl text-foreground leading-tight;
+  }
+  .heading-accent {
+    @apply block w-16 h-1 bg-primary mt-4 mb-6 rounded-full;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  .btn-accent {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1;
+  }
+}
